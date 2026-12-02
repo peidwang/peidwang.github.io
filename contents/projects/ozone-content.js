@@ -12,7 +12,7 @@ window.RESEARCH_PROJECTS.push({
   cardImage: "assets/research/cards/research-ozone.jpg",
   detailImage: "assets/research/details/ben_slide.jpg",
   title: {
-    zh: "平流层臭氧损耗与恢复的检测归因",
+    zh: "平流层臭氧损耗与恢复的检测与归因",
     en: "Detection and Attribution of Stratospheric Ozone Depletion and Recovery",
   },
   summary: {
@@ -21,20 +21,20 @@ window.RESEARCH_PROJECTS.push({
   },
   paragraphs: [
     {
-      zh: "基于时空型态的“指纹识别”是从自然变率中检测并归因人为气候信号的重要方法。臭氧同时受太阳辐射、温度和大气输送影响，因此其月—高度分布中包含了非常有价值的指纹信息。",
-      en: "Pattern-based fingerprinting is a powerful way to detect and attribute human influence against natural variability. Because ozone responds to sunlight, temperature, and atmospheric transport, its month-by-altitude structure provides a particularly informative fingerprint.",
+      zh: "臭氧受太阳辐射、温度和大气输送的共同影响，其变化趋势因月份和高度而异。我们利用这种时空分布作为“指纹”，从自然变率中识别人类活动对臭氧层的影响。",
+      en: "Sunlight, temperature, and atmospheric transport all affect ozone, so ozone trends vary with both month and altitude. We use this pattern as a fingerprint to identify the human influence on the ozone layer amid natural variability.",
     },
     {
-      zh: "结果表明，南极臭氧观测中的月—高度趋势主要由消耗臭氧层物质排放下降所驱动；在 95% 置信水平上，内部变率不足以单独解释这一变化。",
+      zh: "结果表明，观测到的南极臭氧趋势在各月份和高度上的分布主要由消耗臭氧层物质排放下降所驱动；在 95% 置信水平上，内部变率不足以单独解释这一变化。",
       en: "Our results show that the observed month-by-altitude trend in Antarctic ozone is driven primarily by declining emissions of ozone-depleting substances. At the 95% confidence level, internal variability alone cannot account for the observed change.",
     },
     {
-      zh: "同样的信噪比思路也可以回溯历史。假设 1950 年起就有准确的平流层臭氧观测，人为臭氧损耗最早可能在 1957 年前后于热带上平流层被识别出来：那里的内部变率很小，信号最先显现。早期损耗的主要来源并非 CFC，而是用作溶剂的四氯化碳（CCl₄）。",
-      en: "The same signal-to-noise approach can be applied backward in time. Assuming accurate stratospheric ozone observations from 1950 onward, human-caused ozone depletion was likely identifiable as early as 1957 in the tropical upper stratosphere, where low internal variability lets the signal emerge first. This early loss was driven mainly not by CFCs but by carbon tetrachloride (CCl₄), used largely as a solvent.",
+      zh: "我们也用这一方法研究人类活动对臭氧层的影响最早何时可见。如果从 1950 年起就有准确的平流层臭氧观测，最早可能在 1957 年就能从热带上平流层辨认出人为臭氧损耗的信号。那里的内部变率较小，人为影响更容易显现。这一时期，广泛用作溶剂的四氯化碳（CCl₄）是臭氧损耗的主要驱动因素，其作用超过了氯氟烃（CFC）。",
+      en: "We also asked how early a human influence on ozone could have been detected. Assuming accurate stratospheric ozone observations from 1950 onward, human-caused ozone depletion was likely identifiable as early as 1957 in the tropical upper stratosphere, where low internal variability lets the signal emerge first. Carbon tetrachloride (CCl₄), widely used as a solvent, contributed more to this early loss than CFCs did.",
     },
   ],
   figureCaption: {
-    zh: "基于时空型态的指纹识别方法示意图",
+    zh: "基于时空分布的指纹识别方法示意图",
     en: "Illustration of a pattern-based fingerprint approach",
   },
   figureSource: {

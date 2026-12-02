@@ -20,7 +20,7 @@ window.NEWS_CONTENT = {
     {
       date: { zh: "2026 年 6 月 29 日", en: "29 Jun 2026" },
       title: {
-        zh: "臭氧层侵蚀早在臭氧空洞被发现前数十年就已开始",
+        zh: "早在臭氧空洞被发现前数十年，臭氧层就已开始损耗",
         en: "Ozone erosion started decades before the ozone hole’s discovery",
       },
       source: { zh: "《自然》", en: "Nature" },
@@ -30,11 +30,11 @@ window.NEWS_CONTENT = {
       date: { zh: "2025 年 10 月 15 日", en: "15 Oct 2025" },
       title: {
         zh: "臭氧层的恢复是得益于人类的减排活动吗？",
-        en: "Is the ozone layer recovering thanks to human emission reductions? (in Chinese)",
+        en: "Are cuts in emissions helping the ozone layer recover? (in Chinese)",
       },
       source: {
         zh: "湖南卫视《新闻大求真》",
-        en: "Hunan TV (via MangoTV)",
+        en: "Seeking Truth in News, Hunan TV (MangoTV)",
       },
       url: "https://w.mgtv.com/b/715003/23630281.html",
     },
@@ -62,7 +62,7 @@ window.NEWS_CONTENT = {
     {
       date: { zh: "2025 年 3 月 5 日", en: "5 Mar 2025" },
       title: {
-        zh: "研究证实：全球削减 CFC 排放正在推动臭氧空洞恢复",
+        zh: "研究证实：全球削减 CFC 排放正在推动南极臭氧层恢复",
         en: "Study: The ozone hole is healing, thanks to global reduction of CFCs",
       },
       source: "MIT News",

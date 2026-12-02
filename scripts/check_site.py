@@ -13,7 +13,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-ROOT = Path(".").resolve()
+ROOT = Path(__file__).resolve().parent.parent
 problems, warnings, notes = [], [], []
 
 def run(cmd):
@@ -24,16 +24,15 @@ def run(cmd):
 if (ROOT / ".git").exists():
     code, out = run(["git", "status", "--porcelain"])
     if out:
-        warnings.append(f"Uncommitted changes ({len(out.splitlines())} files). Run: git add . && git commit -m \"...\"")
-    run(["git", "fetch", "-q", "origin", "main"])
+        warnings.append(f"Uncommitted changes ({len(out.splitlines())} files).")
     code, ahead = run(["git", "rev-list", "--count", "origin/main..HEAD"])
     code2, behind = run(["git", "rev-list", "--count", "HEAD..origin/main"])
     if ahead.isdigit() and int(ahead) > 0:
         problems.append(f"{ahead} commit(s) not pushed yet, so peidwang.com does not show them. Run: git push origin main")
     if behind.isdigit() and int(behind) > 0:
-        warnings.append(f"GitHub has {behind} commit(s) you do not have locally. Run: git pull --rebase origin main")
+        warnings.append(f"Local HEAD is {behind} commit(s) behind the last fetched origin/main.")
     if ahead == "0" and not out:
-        notes.append("Git: everything is committed and pushed.")
+        notes.append("Git: no local commits ahead of the last fetched origin/main.")
 else:
     problems.append("This folder is not a git repository.")
 
@@ -90,7 +89,11 @@ def parse_bibtex(text):
                 value = text[vstart:i - 1]
             elif i < len(text) and text[i] == '"':
                 vstart = i + 1
-                i = text.find('"', vstart) + 1
+                end = text.find('"', vstart)
+                if end < 0:
+                    problems.append(f"{key}: unterminated quoted BibTeX field {name}")
+                    return out
+                i = end + 1
                 value = text[vstart:i - 1]
             else:
                 vstart = i
@@ -180,7 +183,7 @@ for ref in re.findall(r'(?:image|url):\s*"(assets/[^"]+)"', about):
         problems.append(f"about-content.js: file not found: {ref}")
 script = (ROOT / "script.js").read_text(encoding="utf-8")
 if "orcid-id-mono.svg" in script and not (ROOT / "assets/site/orcid-id-mono.svg").exists():
-    problems.append("script.js uses assets/site/orcid-id-mono.svg, but the file is missing. Run use_orcid_icon.py again.")
+    problems.append("Missing ORCID icon. Run python3 scripts/make_orcid_icon.py.")
 if "orcid.org" not in about:
     warnings.append("About page has no ORCID link.")
 
@@ -211,3 +214,5 @@ for title, items in (("PROBLEMS (fix these)", problems), ("WARNINGS (worth a loo
     for item in items:
         print(f"  - {item}")
     print()
+
+raise SystemExit(int(bool(problems)))

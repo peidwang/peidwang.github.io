@@ -33,11 +33,6 @@
   }
 
   const interfaceText = {
-    sectionInPrep: {
-      zh: "准备中 / 已投稿 / 审稿中",
-      en: "In preparation / Submitted / Under review",
-    },
-    sectionPapers: { zh: "同行评议论文", en: "Peer-reviewed publications" },
     collapseAuthors: { zh: "收起作者名单", en: "Collapse author list" },
     copy: { zh: "复制", en: "Copy" },
     copied: { zh: "已复制", en: "Copied" },
@@ -138,20 +133,8 @@
     return entries;
   }
 
-  const sections = [
-    {
-      id: "inprep",
-      title: interfaceText.sectionInPrep,
-      entries: parseBibTeX(source.inprep || ""),
-    },
-    {
-      id: "papers",
-      title: interfaceText.sectionPapers,
-      entries: parseBibTeX(source.papers || ""),
-    },
-  ];
-
-  const allEntries = sections.flatMap((section) => section.entries);
+  const publishedEntries = parseBibTeX(source.papers || "");
+  const allEntries = [...parseBibTeX(source.inprep || ""), ...publishedEntries];
 
   /** Extract a DOI from the `doi` field or from a doi.org / publisher URL. */
   function doiFor(entry) {
@@ -316,7 +299,7 @@
               </div>
             </div>
           ` : ""}
-          <div class="pub-extra bibtex-panel" id="bibtex-${panelID}" aria-hidden="true">
+          <div class="pub-extra bibtex-panel" id="bibtex-${panelID}" aria-hidden="true" inert>
             <div class="pub-extra-inner">
               <button
                 type="button"
@@ -345,6 +328,7 @@
         if (!panel) return;
         panel.classList.toggle("open");
         const expanded = panel.classList.contains("open");
+        panel.inert = !expanded;
         button.classList.toggle("active", expanded);
         button.setAttribute("aria-expanded", String(expanded));
         panel.setAttribute("aria-hidden", String(!expanded));
@@ -385,7 +369,7 @@
           }
 
           button.dataset.copied = "true";
-          applyLanguage(currentLanguage());
+          button.textContent = currentLanguage() === "zh" ? interfaceText.copied.zh : interfaceText.copied.en;
         } catch {
           button.dataset.copied = "false";
         }
@@ -402,8 +386,8 @@
         button.setAttribute("aria-expanded", String(expanded));
         names.setAttribute("aria-hidden", String(!expanded));
         names.tabIndex = expanded ? 0 : -1;
-        applyLanguage(currentLanguage(), wrapper);
-        if (!expanded && restoreFocus) button.focus();
+        if (expanded) names.focus();
+        else if (restoreFocus) button.focus();
       };
 
       button.addEventListener("click", () => setExpanded(true));
@@ -446,28 +430,17 @@
 
   function renderGrouped(container, query, root) {
     const normalizedQuery = cleanBibTeX(query).normalize("NFKC").toLowerCase();
-    let index = 0;
+    const matchingEntries = publishedEntries
+      .filter((entry) => searchableText(entry).includes(normalizedQuery))
+      .sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
     let html = "";
-
-    sections.forEach((section) => {
-      const matchingEntries = section.entries
-        .filter((entry) => searchableText(entry).includes(normalizedQuery))
-        .sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
-
-      if (matchingEntries.length === 0) return;
-
-      html += `<h2 class="pub-section-title">${localized(section.title)}</h2>`;
-      let currentYear = "";
-
-      matchingEntries.forEach((entry) => {
-        if (section.id !== "inprep" && entry.year !== currentYear) {
-          currentYear = entry.year;
-          html += `<h3 class="year-heading">${escapeHTML(cleanBibTeX(currentYear))}</h3>`;
-        }
-
-        html += publicationHTML(entry, index, root);
-        index += 1;
-      });
+    let currentYear = "";
+    matchingEntries.forEach((entry, index) => {
+      if (entry.year !== currentYear) {
+        currentYear = entry.year;
+        html += `<h2 class="year-heading">${escapeHTML(cleanBibTeX(currentYear))}</h2>`;
+      }
+      html += publicationHTML(entry, index, root);
     });
 
     container.innerHTML = html || `<p class="no-results">${localized(interfaceText.noResults)}</p>`;
@@ -487,9 +460,7 @@
   }
 
   function renderFeatured(limit, root) {
-    const selectedEntries = sections
-      .find((section) => section.id === "papers")
-      .entries
+    const selectedEntries = publishedEntries
       .filter((entry) => cleanBibTeX(entry.selected).toLowerCase() === "true")
       .sort((a, b) => Number(b.year || 0) - Number(a.year || 0))
       .slice(0, limit);

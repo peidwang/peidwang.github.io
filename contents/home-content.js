@@ -22,14 +22,13 @@ window.PAGE_CONTENT = {
     en: ["Atmosphere", "Ocean", "Climate"],
   },
 
-  heroTitle: {
-    zh: "王沛东：平流层化学与气候研究",
-    en: "Peidong Wang studies stratospheric chemistry and climate",
-  },
+  heroTitle: "ASCEND Lab",
+  heroExpansion: "Atmospheric & Stratospheric Composition Evolution, Natural Variability, and Climate Dynamics",
+  heroTranslation: "大气与平流层化学成分演变，自然变率及气候动力实验室",
 
   newsSectionTitle: { zh: "新闻与媒体报道", en: "News & Media" },
   newsArchiveLink: { zh: "全部新闻 →", en: "All news →" },
-  featuredSectionTitle: { zh: "代表性论文", en: "Selected Publications" },
+  featuredSectionTitle: { zh: "代表作", en: "Selected Publications" },
 
   // The home page automatically shows the first items from contents/news-content.js.
   featuredNewsCount: 5,

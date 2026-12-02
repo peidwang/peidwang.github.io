@@ -1,4 +1,4 @@
-# Peidong Wang · Academic Website
+# ASCEND Lab · Academic Website
 
 Source of [peidwang.com](https://peidwang.com), a bilingual (Chinese/English) academic website deployed with GitHub Pages.
 
@@ -90,11 +90,11 @@ Always preview through `http.server`; opening the HTML files directly does not l
 
 **Teaching** (`contents/teaching-content.js`): copy an entry to the top of `experiences` and edit `term`, `role`, `course`, `institution`, `department`.
 
-**About** (`contents/about-content.js`):
+**Group Members** (`contents/about-content.js`):
 
 - `image`: profile photo in `assets/about/`.
 - `biography`: one `{ zh, en }` object per paragraph. Links inside the text use `<a href="…" target="_blank" rel="noreferrer">text</a>`.
-- `links`: shown under the name, each with an icon. A link without `url` (the email address) is plain, selectable text. The icon is chosen from the link: no `url` → envelope, `.pdf` → document, Google Scholar → graduation cap, ORCID → ORCID iD, anything else → chain link. Set `icon: "email" | "cv" | "scholar" | "orcid" | "link"` to choose one yourself.
+- `links`: shown below the biography, each with an icon. A link without `url` (the email address) is plain, selectable text. The icon is chosen from the link: no `url` → envelope, `.pdf` → document, Google Scholar → graduation cap, ORCID → ORCID iD, anything else → chain link. Set `icon: "email" | "cv" | "scholar" | "orcid" | "link"` to choose one yourself.
 - To replace the ORCID iD icon, save the official SVG as `assets/site/orcid-id.svg` and run `python3 scripts/make_orcid_icon.py`.
 
 **Navigation and footer** (`contents/site-content.js`): site name, menu items, footer year.

@@ -240,7 +240,9 @@
           ${renderHeroAnimation(home)}
           <div class="hero-banner-mask">
             ${localized(heroEyebrow, "p", "hero-eyebrow")}
-            ${localized(home.heroTitle, "h2")}
+            <h2 lang="en">${escapeHTML(home.heroTitle)}</h2>
+            <p class="lab-description" lang="en">${escapeHTML(home.heroExpansion).replace(/\b(Atmospheric|Stratospheric|Composition|Evolution|Natural|Dynamics)\b/g, word => `<strong>${word[0]}</strong>${word.slice(1)}`)}</p>
+            <p class="lab-description" lang="zh-CN">${escapeHTML(home.heroTranslation)}</p>
           </div>
         </div>
       </section>
@@ -281,7 +283,7 @@
         <div>
           ${localized(project.title, "h2")}
           ${localized(project.summary, "p")}
-          ${localized({ zh: "查看详情与相关论文 →", en: "Explore research & publications →" })}
+          ${localized({ zh: "查看详情与相关论文 →", en: "View project and papers →" })}
         </div>
       </a>
     `).join("");
@@ -449,8 +451,7 @@
               : "link");
 
     if (name === "orcid") {
-      // A one-color copy of the official ORCID iD, used as a CSS mask so it takes the icon color.
-      return `<span class="profile-icon profile-icon-mask" style="--icon: url('${pathFromRoot("assets/site/orcid-id-mono.svg")}')" aria-hidden="true"></span>`;
+      return `<img class="profile-icon" src="${pathFromRoot("assets/site/orcid-id-mono.svg")}" width="16" height="16" alt="">`;
     }
     return `<svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${profileLinkIcons[name] || profileLinkIcons.link}</svg>`;
   }
@@ -464,6 +465,7 @@
 
   function renderAbout() {
     const profile = pageContent.profile;
+    const member = pageContent.futureMember;
 
     setPageContent(`
       ${pageHero(pageContent.title)}
@@ -475,10 +477,14 @@
         >
         <div>
           ${localized(profile.name, "h2")}
-          <ul class="profile-links">${profile.links.map(renderProfileLink).join("")}</ul>
           <div class="about-biography">${profile.biography.map((paragraph) => localizedHTML(paragraph)).join("")}</div>
+          <ul class="profile-links">${profile.links.map(renderProfileLink).join("")}</ul>
         </div>
       </section>
+      <figure class="future-member">
+        <img src="${pathFromRoot(member.image)}" width="400" height="500" loading="lazy" ${localizedAlt(member.alt)}>
+        ${localized(member.caption, "figcaption")}
+      </figure>
     `);
   }
 
@@ -547,7 +553,7 @@
     });
 
     const title = pageTitle();
-    document.title = title?.[language] ? `${title[language]} · ${site.name}` : site.name;
+    document.title = title?.[language] ? `${title[language]} · ${site.siteTitle}` : site.siteTitle;
 
     window.Publications?.applyLanguage?.(language);
 
