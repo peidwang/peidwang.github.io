@@ -635,7 +635,7 @@
     publications: renderPublications,
     news: renderNews,
     teaching: renderTeaching,
-    about: renderAbout,
+    group: renderAbout,
     project: renderProject,
     "not-found": renderNotFound,
   };

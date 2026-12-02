@@ -14,6 +14,6 @@ window.PAGE_CONTENT = {
     { label: { zh: "首页", en: "Home" }, href: "index.html" },
     { label: { zh: "研究", en: "Research" }, href: "research.html" },
     { label: { zh: "论文", en: "Publications" }, href: "publications.html" },
-    { label: { zh: "成员", en: "Group" }, href: "about.html" },
+    { label: { zh: "成员", en: "Group" }, href: "group.html" },
   ],
 };

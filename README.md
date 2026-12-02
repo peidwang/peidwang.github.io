@@ -22,7 +22,7 @@ Content and code are kept apart. Routine updates only touch the files in `conten
 ```text
 .
 ├── index.html, research.html, publications.html,
-│   news.html, teaching.html, about.html   # Page shells (head tags + which scripts to load)
+│   news.html, teaching.html, group.html   # Page shells (head tags + which scripts to load)
 ├── projects/*.html                        # Research detail page shells
 ├── 404.html                               # "Page not found" page
 ├── contents/

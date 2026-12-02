@@ -15,6 +15,6 @@ window.SITE_CONTENT = {
     { id: "publications", label: { zh: "论文", en: "Publications" }, href: "publications.html" },
     { id: "news", label: { zh: "新闻", en: "News" }, href: "news.html" },
     { id: "teaching", label: { zh: "教学", en: "Teaching" }, href: "teaching.html" },
-    { id: "about", label: { zh: "成员", en: "Group" }, href: "about.html" },
+    { id: "group", label: { zh: "成员", en: "Group" }, href: "group.html" },
   ],
 };
