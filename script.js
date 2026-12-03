@@ -241,8 +241,8 @@
           <div class="hero-banner-mask">
             ${localized(heroEyebrow, "p", "hero-eyebrow")}
             <h2 lang="en">${escapeHTML(home.heroTitle)}</h2>
-            <p class="lab-description" lang="en">${escapeHTML(home.heroExpansion).replace(/\b(Atmospheric|Stratospheric|Composition|Evolution|Natural|Dynamics)\b/g, word => `<strong>${word[0]}</strong>${word.slice(1)}`)}</p>
             <p class="lab-description" lang="zh-CN">${escapeHTML(home.heroTranslation)}</p>
+            <p class="lab-description" lang="en">${escapeHTML(home.heroExpansion).replace(/\b(Atmospheric|Stratospheric|Composition|Evolution|Natural|Dynamics)\b/g, word => `<strong>${word[0]}</strong>${word.slice(1)}`)}</p>
           </div>
         </div>
       </section>

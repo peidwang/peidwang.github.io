@@ -23,8 +23,8 @@ window.PAGE_CONTENT = {
   },
 
   heroTitle: "ASCEND Lab",
-  heroExpansion: "Atmospheric & Stratospheric Composition Evolution, Natural Variability, and Climate Dynamics",
-  heroTranslation: "大气与平流层化学成分演变，自然变率及气候动力实验室",
+  heroExpansion: "Atmospheric & Stratospheric Composition Evolution, Natural Variability, and Dynamics",
+  heroTranslation: "平流层大气化学与动力学实验室",
 
   newsSectionTitle: { zh: "新闻与媒体报道", en: "News & Media" },
   newsArchiveLink: { zh: "全部新闻 →", en: "All news →" },

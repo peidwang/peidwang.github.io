@@ -428,6 +428,10 @@ body.language-changing #page-content {
   color: #f2f5f7;
 }
 
+.lab-description[lang="zh-CN"] {
+  font-size: clamp(16px, 1.65vw, 20px);
+}
+
 html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
   display: none;
 }
