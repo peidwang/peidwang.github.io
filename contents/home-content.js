@@ -23,7 +23,7 @@ window.PAGE_CONTENT = {
   heroTranslation: "平流层大气化学与动力学实验室",
 
   newsSectionTitle: { zh: "新闻与媒体报道", en: "News & Media" },
-  newsArchiveLink: { zh: "全部新闻 →", en: "All news →" },
+  newsArchiveLink: { zh: "全部新闻", en: "All news" },
   featuredSectionTitle: { zh: "代表作", en: "Selected Publications" },
 
   // The home page automatically shows the first items from contents/news-content.js.

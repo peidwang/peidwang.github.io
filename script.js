@@ -54,6 +54,11 @@
     return `<${element} data-zh="${escapeHTML(value.zh)}" data-en="${escapeHTML(value.en)}">${escapeHTML(value.zh)}</${element}>`;
   }
 
+  function linkArrow(direction) {
+    const paths = { right: "M1 6h10M6 1l5 5-5 5", left: "M11 6H1m5-5L1 6l5 5", external: "M2 10 10 2M3 2h7v7" };
+    return `<svg aria-hidden="true" focusable="false" width="0.8em" height="0.8em" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="${paths[direction]}"/></svg>`;
+  }
+
   /** Like localized(), but the text may contain HTML links. Use only for trusted content from contents/. */
   function localizedHTML(value, element = "p") {
     return `<${element} data-zh-html="${escapeHTML(value.zh)}" data-en-html="${escapeHTML(value.en)}">${value.zh}</${element}>`;
@@ -245,7 +250,7 @@
       <section class="content-section">
         <div class="section-head">
           ${localized(home.featuredSectionTitle, "h2")}
-          <a href="${pathFromRoot("publications.html")}">${localized({ zh: "查看全部 →", en: "View all →" })}</a>
+          <a href="${pathFromRoot("publications.html")}">${localized({ zh: "查看全部", en: "View all" })}&nbsp;${linkArrow("right")}</a>
         </div>
         <div class="featured-grid">
           ${window.Publications.renderFeatured(home.featuredPublicationCount, root)}
@@ -255,7 +260,7 @@
       <section class="content-section news-section">
         <div class="section-head">
           ${localized(home.newsSectionTitle, "h2")}
-          <a href="${pathFromRoot("news.html")}">${localized(home.newsArchiveLink)}</a>
+          <a href="${pathFromRoot("news.html")}">${localized(home.newsArchiveLink)}&nbsp;${linkArrow("right")}</a>
         </div>
         <div class="news-list">${renderNewsItems(featuredNews)}</div>
       </section>
@@ -278,7 +283,7 @@
         <div>
           ${localized(project.title, "h2")}
           ${localized(project.summary, "p")}
-          ${localized({ zh: "查看详情与相关论文 →", en: "View project and papers →" })}
+          <span>${localized({ zh: "查看详情与相关论文", en: "View project and papers" })}&nbsp;${linkArrow("right")}</span>
         </div>
       </a>
     `).join("");
@@ -317,7 +322,7 @@
 
     setPageContent(`
       <section class="project-page">
-        <a class="back-link" href="${pathFromRoot("research.html")}">${localized({ zh: "← 返回研究方向", en: "← Back to Research" })}</a>
+        <a class="back-link" href="${pathFromRoot("research.html")}">${linkArrow("left")}&nbsp;${localized({ zh: "返回研究方向", en: "Back to Research" })}</a>
         ${localized(project.title, "h1")}
         <div class="project-copy">
           ${paragraphs}
@@ -387,7 +392,7 @@
         <a href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">
           ${date}
           ${localized(item.title)}
-          ${localized({ zh: `${source.zh} ↗`, en: `${source.en} ↗` }, "b")}
+          <b>${localized(source)}&nbsp;${linkArrow("external")}</b>
         </a>
       `;
     }).join("");
