@@ -133,7 +133,7 @@ Add or edit entries in `contents/papers.bib` (published or accepted) or `content
 | `selected = {true}` | Shows the paper on the home page (newest first, up to `featuredPublicationCount`). |
 | `status` | `inprep.bib` only: `In preparation`, `Submitted`, `Under review`, `In revision` or `Accepted`, shown after the journal name and translated on the Chinese site. Keep `journal` as the plain journal name. |
 
-Every entry has a BIB button. The copied BibTeX leaves out site-only fields (`abstract`, `corresponding`, `abbr`, `pdf`, `preview`, `news`, `selected`, `status`) and reference-manager fields (`urldate`, `copyright`, `language`, `keywords`, `issn`). Search on the Publications page only looks at title, authors, venue, year, keywords and status. For a subscript in a title, write `{N$_2$O}`; the site shows N₂O.
+Every entry has a BIB button. The copied BibTeX leaves out site-only fields (`abstract`, `corresponding`, `abbr`, `pdf`, `preview`, `news`, `selected`, `status`) and reference-manager fields (`urldate`, `copyright`, `language`, `keywords`, `issn`). Search on the Publications page only looks at title, authors, venue, year, keywords and status. Write chemical formulas with ordinary digits, such as N2O and CCl4.
 
 Everything inside `assets/` is publicly downloadable, even if no page links to it. Check each publisher's self-archiving policy before adding a published PDF.
 

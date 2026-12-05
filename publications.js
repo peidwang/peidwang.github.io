@@ -55,11 +55,10 @@
 
   const source = window.BIB_DATA || { inprep: "", papers: "" };
 
-  const subscriptDigits = { 0: "₀", 1: "₁", 2: "₂", 3: "₃", 4: "₄", 5: "₅", 6: "₆", 7: "₇", 8: "₈", 9: "₉" };
-
   function cleanBibTeX(value) {
     return String(value || "")
-      .replace(/\$_\{?(\d+)\}?\$/g, (_, digits) => digits.replace(/\d/g, (digit) => subscriptDigits[digit]))
+      .replace(/\$_\{?(\d+)\}?\$/g, "$1")
+      .replace(/[₀-₉]/g, digit => digit.normalize("NFKC"))
       .replace(/[{}]/g, "")
       .replace(/\\%/g, "%")
       .replace(/\\&/g, "&")

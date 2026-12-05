@@ -750,6 +750,8 @@ html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
   color: var(--ink);
   font-size: 18px;
   line-height: 1.72;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .project-copy h2 {
@@ -762,20 +764,19 @@ html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
 
 .project-figure {
   margin: 38px 0;
-  padding: 12px;
-  border: 1px solid var(--line);
-  background: var(--soft);
 }
 
 .project-figure img {
+  display: block;
   width: 100%;
   max-height: 520px;
+  border: 1px solid var(--line);
   background: var(--paper);
   object-fit: contain;
 }
 
 .project-figure figcaption {
-  margin: 10px 2px 0;
+  margin: 10px 0 0;
   color: var(--muted);
   font-size: 13px;
   text-align: left;
@@ -904,17 +905,13 @@ html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
   color: var(--navy);
   font-family: var(--body-type);
   font-size: 14px;
-  font-style: italic;
+  font-style: normal;
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.05;
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-[data-page="publications"] .pub-media > span {
-  font-style: normal;
 }
 
 .pub-media img {
@@ -1302,7 +1299,6 @@ html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
 }
 
 html:lang(zh) .about-biography p {
-  text-align: start;
   hyphens: none;
 }
 
