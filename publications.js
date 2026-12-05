@@ -37,7 +37,7 @@
     copy: { zh: "复制", en: "Copy" },
     copied: { zh: "已复制", en: "Copied" },
     noResults: { zh: "没有找到匹配的论文。", en: "No publications match your search." },
-    readPaper: { zh: "阅读论文 ↗", en: "Read paper ↗" },
+    readPaper: { zh: "阅读论文", en: "Read paper" },
   };
 
   /** Translations for the optional `status` field used in contents/inprep.bib. */
@@ -476,7 +476,7 @@
             ${preview}
             <p><em>${escapeHTML(cleanBibTeX(entry.abbr || entry.journal))}</em> · ${escapeHTML(cleanBibTeX(entry.year))}</p>
             <h3>${escapeHTML(cleanBibTeX(entry.title))}</h3>
-            ${link ? `<a href="${escapeHTML(link)}" target="_blank" rel="noreferrer">${localized(interfaceText.readPaper)}</a>` : ""}
+            ${link ? `<a href="${escapeHTML(link)}" target="_blank" rel="noreferrer">${localized(interfaceText.readPaper)}&nbsp;<svg aria-hidden="true" width="0.8em" height="0.8em" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 10 10 2M3 2h7v7"/></svg></a>` : ""}
           </article>
         `;
       }).join("");
