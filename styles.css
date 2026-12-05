@@ -88,7 +88,7 @@
 
   /* Type */
   --latin: Arial, "Source Sans 3";
-  --serif: var(--latin), "Kaiti SC", KaiTi, "Songti SC", "Noto Serif CJK SC", "Site Noto Serif SC", serif;
+  --serif: var(--latin), "Songti SC", "Noto Serif CJK SC", SimSun, "Site Noto Serif SC", serif;
   --body-type: "Source Serif 4", "Songti SC", "Noto Serif CJK SC", SimSun, "Site Noto Serif SC", serif;
   --sans: var(--latin), "PingFang SC", "Microsoft YaHei", "Site Noto Sans SC", sans-serif;
 
