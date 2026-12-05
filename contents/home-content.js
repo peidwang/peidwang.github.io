@@ -9,17 +9,13 @@
 window.PAGE_CONTENT = {
   title: { zh: "首页", en: "Home" },
 
-  // The home page hero animation and welcome text; the profile photo remains on the About page.
+  // The home page hero animation and lab name.
   heroAnimation: "assets/home/ozone-hole-2020.mp4",
   heroAnimationWebM: "assets/home/ozone-hole-2020.webm", // optional; a smaller WebM version that most browsers prefer
   heroPoster: "assets/home/ozone-hole-2020-poster.png",
   heroAnimationLabel: {
-    zh: "Sentinel-5P TROPOMI 观测的 2020 年南极臭氧空洞演变",
+    zh: "Sentinel-5P TROPOMI 观测的2020年南极臭氧空洞演变",
     en: "Evolution of the 2020 Antarctic ozone hole observed by Sentinel-5P TROPOMI",
-  },
-  heroEyebrow: {
-    zh: ["大气", "海洋", "气候"],
-    en: ["Atmosphere", "Ocean", "Climate"],
   },
 
   heroTitle: "ASCEND Lab",

@@ -29,7 +29,7 @@ window.RESEARCH_PROJECTS.push({
       en: "We use a hierarchy of models—from box models to global ocean circulation models—to study the uptake and outgassing of CFCs, HCFCs, and HFCs, and to determine how these processes affect inferred emissions and estimates of atmospheric OH.",
     },
     {
-      zh: "甲基氯仿常用于推算大气中羟基自由基（OH）的浓度，进而估计大气氧化能力。我们利用海洋再分析资料估算甲基氯仿的海气通量，发现海洋在 2005 年前后由净汇转为净源。2010 年代，海洋每年约释放 0.5 Gg 甲基氯仿，比以往估计高出一个数量级，最多占反演排放量的 30%。计入这部分释放后，OH 模拟值与观测估计值之间的差距最多可缩小三分之一。",
+      zh: "甲基氯仿常用于推算大气中羟基自由基（OH）的浓度，进而估计大气氧化能力。我们利用海洋再分析资料估算甲基氯仿的海气通量，发现海洋在2005年前后由净汇转为净源。2010年代，海洋每年约释放 0.5 Gg 甲基氯仿，比以往估计高出一个数量级，最多占反演排放量的 30%。计入这部分释放后，OH 模拟值与观测估计值之间的差距最多可缩小三分之一。",
       en: "Methyl chloroform helps constrain atmospheric hydroxyl radical (OH) concentrations, a measure of the atmosphere’s oxidizing capacity. Simulating its air–sea fluxes with a modern ocean reanalysis, we find that the ocean shifted from a net sink to a net source around 2005, outgassing about 0.5 Gg/yr in the 2010s—up to 30% of inferred emissions and an order of magnitude more than previous estimates. This accounts for up to a third of the model–observation discrepancy in OH.",
     },
   ],

@@ -29,7 +29,7 @@ window.RESEARCH_PROJECTS.push({
       en: "Our results show that the observed month-by-altitude trend in Antarctic ozone is driven primarily by declining emissions of ozone-depleting substances. At the 95% confidence level, internal variability alone cannot account for the observed change.",
     },
     {
-      zh: "我们也用这一方法研究人类活动对臭氧层的影响最早何时可见。如果从 1950 年起就有准确的平流层臭氧观测，最早可能在 1957 年就能从热带上平流层辨认出人为臭氧损耗的信号。那里的内部变率较小，人为影响更容易显现。这一时期，广泛用作溶剂的四氯化碳（CCl₄）是臭氧损耗的主要驱动因素，其作用超过了氯氟烃（CFC）。",
+      zh: "我们也用这一方法研究人类活动对臭氧层的影响最早何时可见。如果从1950年起就有准确的平流层臭氧观测，最早可能在1957年就能从热带上平流层辨认出人为臭氧损耗的信号。那里的内部变率较小，人为影响更容易显现。这一时期，广泛用作溶剂的四氯化碳（CCl₄）是臭氧损耗的主要驱动因素，其作用超过了氯氟烃（CFC）。",
       en: "We also asked how early a human influence on ozone could have been detected. Assuming accurate stratospheric ozone observations from 1950 onward, human-caused ozone depletion was likely identifiable as early as 1957 in the tropical upper stratosphere, where low internal variability lets the signal emerge first. Carbon tetrachloride (CCl₄), widely used as a solvent, contributed more to this early loss than CFCs did.",
     },
   ],

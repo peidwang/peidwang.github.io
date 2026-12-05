@@ -185,7 +185,7 @@ script = (ROOT / "script.js").read_text(encoding="utf-8")
 if "orcid-id-mono.svg" in script and not (ROOT / "assets/site/orcid-id-mono.svg").exists():
     problems.append("Missing ORCID icon. Run python3 scripts/make_orcid_icon.py.")
 if "orcid.org" not in about:
-    warnings.append("About page has no ORCID link.")
+    warnings.append("Group page has no ORCID link.")
 
 css = (ROOT / "styles.css").read_text(encoding="utf-8")
 if re.search(r"@import\s+url\([\"\']?https://fonts\.googleapis", css):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the one-color ORCID iD icon used on the About page.
+"""Make the one-color ORCID iD icon used on the Group page.
 
 Put the official ORCID iD icon (SVG, from orcid.org) at assets/site/orcid-id.svg, then run
 from the website folder:

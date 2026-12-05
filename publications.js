@@ -90,10 +90,10 @@
 
       while (cursor < text.length) {
         while (/[\s,]/.test(text[cursor])) cursor += 1;
-        if (text[cursor] === "}") break;
+        if (cursor >= text.length || text[cursor] === "}") break;
 
         const fieldStart = cursor;
-        while (/[\w-]/.test(text[cursor])) cursor += 1;
+        while (cursor < text.length && /[\w-]/.test(text[cursor])) cursor += 1;
         const fieldName = text.slice(fieldStart, cursor).toLowerCase();
 
         while (/[\s=]/.test(text[cursor])) cursor += 1;

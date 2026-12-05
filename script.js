@@ -10,7 +10,7 @@
  *   3. Home
  *   4. Research overview and detail pages
  *   5. Publications, News, Teaching
- *   6. About
+ *   6. Group members
  *   7. 404 page
  *   8. Language switching
  *   9. Page transitions
@@ -50,9 +50,8 @@
   }
 
   /** An element whose text switches language. Chinese is rendered first, then applyLanguage() picks the language. */
-  function localized(value, element = "span", className = "") {
-    const classAttribute = className ? ` class="${escapeHTML(className)}"` : "";
-    return `<${element}${classAttribute} data-zh="${escapeHTML(value.zh)}" data-en="${escapeHTML(value.en)}">${escapeHTML(value.zh)}</${element}>`;
+  function localized(value, element = "span") {
+    return `<${element} data-zh="${escapeHTML(value.zh)}" data-en="${escapeHTML(value.en)}">${escapeHTML(value.zh)}</${element}>`;
   }
 
   /** Like localized(), but the text may contain HTML links. Use only for trusted content from contents/. */
@@ -126,6 +125,7 @@
         >
           <span></span><span></span><span></span>
         </button>
+        <a class="site-brand" href="${pathFromRoot("index.html")}" lang="en">${escapeHTML(site.siteTitle)}</a>
         <nav
           id="site-navigation"
           aria-label="主导航"
@@ -229,18 +229,13 @@
   function renderHome() {
     const home = pageContent;
     const featuredNews = newsContent.items.slice(0, home.featuredNewsCount || 3);
-    const heroEyebrow = {
-      zh: home.heroEyebrow.zh.join(" · "),
-      en: home.heroEyebrow.en.join(" · "),
-    };
 
     setPageContent(`
       <section class="hero">
         <div class="hero-banner">
           ${renderHeroAnimation(home)}
           <div class="hero-banner-mask">
-            ${localized(heroEyebrow, "p", "hero-eyebrow")}
-            <h2 lang="en">${escapeHTML(home.heroTitle)}</h2>
+            <h1 lang="en">${escapeHTML(home.heroTitle)}</h1>
             <p class="lab-description" lang="zh-CN">${escapeHTML(home.heroTranslation)}</p>
             <p class="lab-description" lang="en">${escapeHTML(home.heroExpansion).replace(/\b(Atmospheric|Stratospheric|Composition|Evolution|Natural|Dynamics)\b/g, word => `<strong>${word[0]}</strong>${word.slice(1)}`)}</p>
           </div>
@@ -429,7 +424,7 @@
   }
 
   /* ================================================================
-     6. About
+     6. Group members
      ================================================================ */
 
   /** Line icons for the profile links (24 × 24 grid, drawn in the icon color). */
@@ -463,7 +458,7 @@
       : `<li><span class="profile-email">${content}</span></li>`;
   }
 
-  function renderAbout() {
+  function renderGroup() {
     const profile = pageContent.profile;
     const member = pageContent.futureMember;
 
@@ -635,7 +630,7 @@
     publications: renderPublications,
     news: renderNews,
     teaching: renderTeaching,
-    group: renderAbout,
+    group: renderGroup,
     project: renderProject,
     "not-found": renderNotFound,
   };

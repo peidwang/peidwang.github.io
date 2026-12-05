@@ -19,9 +19,8 @@
 
 /* ================================================================
    1. Fonts
-   Self-hosted (SIL Open Font License, see assets/fonts/LICENSE-OFL.txt)
-   so the site does not depend on fonts.googleapis.com, which is
-   blocked in mainland China. Chinese text falls back to system fonts.
+   Local typefaces are preferred. Bundled fonts provide offline fallbacks.
+   Font licenses are included in assets/fonts/.
    ================================================================ */
 
 @font-face {
@@ -52,6 +51,22 @@
 }
 
 
+@font-face {
+  font-family: "Site Noto Serif SC";
+  src: url("assets/fonts/noto-serif-sc-site.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF, U+20000-3134F;
+}
+
+@font-face {
+  font-family: "Site Noto Sans SC";
+  src: url("assets/fonts/noto-sans-sc-site.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF, U+20000-3134F;
+}
+
 /* ================================================================
    2. Design tokens
    ================================================================ */
@@ -72,8 +87,10 @@
   --hero-background: #020102; /* matches the black background of the home animation */
 
   /* Type */
-  --serif: "Source Serif 4", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
-  --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --latin: Arial, "Source Sans 3";
+  --serif: var(--latin), "Kaiti SC", KaiTi, "Songti SC", "Noto Serif CJK SC", "Site Noto Serif SC", serif;
+  --body-type: "Source Serif 4", "Songti SC", "Noto Serif CJK SC", SimSun, "Site Noto Serif SC", serif;
+  --sans: var(--latin), "PingFang SC", "Microsoft YaHei", "Site Noto Sans SC", sans-serif;
 
   /* Layout */
   --content-width: 1120px;    /* header and home page */
@@ -94,8 +111,15 @@
   box-sizing: border-box;
 }
 
+/* Use the text face's own Latin letters and numerals in translated prose. */
+html:lang(zh) :is(p[data-zh], p[data-zh-html], .news-list a > span[data-zh]) {
+  font-family: "Songti SC", "Noto Serif CJK SC", SimSun, "Site Noto Serif SC", "Source Serif 4", serif;
+}
+
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -105,7 +129,7 @@ body {
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--body-type);
   font-size: 17px;
   font-synthesis: none;
   line-height: 1.58;
@@ -203,12 +227,13 @@ body.language-changing #page-content {
 /* ---- Header and navigation ---- */
 
 .site-header {
+  font-family: var(--sans);
   position: relative;
   z-index: 100;
   min-height: 78px;
   padding: 0 max(var(--gutter), calc((100vw - var(--content-width)) / 2));
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: auto 1fr auto;
   gap: 20px;
   align-items: center;
   border-top: 5px solid var(--navy);
@@ -220,8 +245,16 @@ body.language-changing #page-content {
   display: none;
 }
 
+.site-brand {
+  justify-self: start;
+  color: var(--navy);
+  font: 600 clamp(19px, 2vw, 24px) / 1.2 var(--serif);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 .site-header nav {
-  grid-column: 1;
+  grid-column: 2;
   display: flex;
   justify-content: flex-end;
   gap: 27px;
@@ -243,7 +276,7 @@ body.language-changing #page-content {
 }
 
 .language-toggle {
-  grid-column: 2;
+  grid-column: 3;
   justify-self: end;
   padding: 6px 9px;
   display: flex;
@@ -380,7 +413,8 @@ body.language-changing #page-content {
   position: absolute;
   inset: 0;
   z-index: 1;
-  padding: clamp(30px, 5vw, 62px);
+  /* Match the globe's side inset and leave breathing room below the text. */
+  padding: 3.8% 3.8% 2.6%;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -394,16 +428,8 @@ body.language-changing #page-content {
   color: var(--paper);
 }
 
-.hero-eyebrow {
-  margin: 0 0 14px;
-  color: rgb(255 255 255 / 78%);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
 
-.hero-banner-mask h2 {
+.hero-banner-mask h1 {
   max-width: 620px;
   margin: 0;
   font-family: var(--serif);
@@ -415,7 +441,6 @@ body.language-changing #page-content {
 }
 
 .lab-description {
-  max-width: 490px;
   margin: 0.65em 0 0;
   font-size: clamp(13px, 1.35vw, 16px);
   line-height: 1.5;
@@ -428,12 +453,16 @@ body.language-changing #page-content {
   color: #f2f5f7;
 }
 
+.lab-description[lang="en"] {
+  font-family: var(--sans);
+}
+
 .lab-description[lang="zh-CN"] {
-  font-size: clamp(16px, 1.65vw, 20px);
+  font-size: clamp(17px, 1.8vw, 22px);
 }
 
 html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
-  display: none;
+  visibility: hidden;
 }
 
 /* ---- Sections ---- */
@@ -506,7 +535,6 @@ html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
 }
 
 .featured-grid p em {
-  font-family: var(--serif);
   font-style: italic;
 }
 
@@ -556,6 +584,7 @@ html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
 .news-list time,
 .news-list b {
   padding-top: 2px;
+  font-family: var(--sans);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
@@ -873,7 +902,7 @@ html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
   border-radius: 2px;
   background: rgb(22 63 117 / 7%);
   color: var(--navy);
-  font-family: var(--serif);
+  font-family: var(--body-type);
   font-size: 14px;
   font-style: italic;
   font-weight: 600;
@@ -882,6 +911,10 @@ html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+[data-page="publications"] .pub-media > span {
+  font-style: normal;
 }
 
 .pub-media img {
@@ -928,7 +961,6 @@ html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
 }
 
 .venue em {
-  font-family: var(--serif);
   font-style: italic;
 }
 
@@ -984,7 +1016,8 @@ html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
 }
 
 .authors-more.expanded .authors-more-names {
-  max-width: 70rem;
+  max-width: 100%;
+  white-space: normal;
   font-size: inherit;
   line-height: inherit;
   opacity: 1;
@@ -1196,11 +1229,7 @@ html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
 }
 
 .about-profile h2 {
-  margin: -0.16em 0 12px;
-}
-
-html[lang="zh-CN"] .about-profile h2 {
-  margin-top: -0.03em;
+  margin: -0.06em 0 12px;
 }
 
 /* ---- Email, CV, Google Scholar, ORCID ---- */
@@ -1270,6 +1299,11 @@ html[lang="zh-CN"] .about-profile h2 {
   line-height: 1.68;
   text-align: justify;
   hyphens: auto;
+}
+
+html:lang(zh) .about-biography p {
+  text-align: start;
+  hyphens: none;
 }
 
 .about-biography a {
@@ -1343,7 +1377,7 @@ html[lang="zh-CN"] .about-profile h2 {
   .site-header {
     min-height: 64px;
     padding: 10px 18px;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto 1fr auto;
     gap: 12px;
   }
 
@@ -1435,10 +1469,6 @@ html[lang="zh-CN"] .about-profile h2 {
     color: var(--accent);
   }
 
-  .language-toggle {
-    grid-column: 2;
-  }
-
   /* ---- Page titles ---- */
 
   .page-hero {
@@ -1465,7 +1495,7 @@ html[lang="zh-CN"] .about-profile h2 {
   }
 
   .hero-banner-mask {
-    padding: 26px 24px;
+    padding: 26px 20px 21px;
     background: linear-gradient(
       0deg,
       rgb(2 1 2 / 96%) 0%,
@@ -1474,12 +1504,8 @@ html[lang="zh-CN"] .about-profile h2 {
     );
   }
 
-  .hero-eyebrow {
-    margin-bottom: 10px;
-    font-size: 11px;
-  }
 
-  .hero-banner-mask h2 {
+  .hero-banner-mask h1 {
     font-size: 40px;
   }
 
@@ -1579,7 +1605,7 @@ html[lang="zh-CN"] .about-profile h2 {
     font-size: 39px;
   }
 
-  .hero-banner-mask h2 {
+  .hero-banner-mask h1 {
     font-size: 36px;
   }
 

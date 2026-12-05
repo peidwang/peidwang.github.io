@@ -33,7 +33,7 @@ Content and code are kept apart. Routine updates only touch the files in `conten
 │   ├── projects/*-content.js              # One file per research theme
 │   ├── publications-content.js            # Publications page title and search labels
 │   ├── teaching-content.js                # Teaching entries
-│   ├── about-content.js                   # About: photo, biography, links
+│   ├── about-content.js                   # Group: photos, biography, links
 │   ├── not-found-content.js               # 404 page text
 │   ├── papers.bib                         # Published and accepted papers
 │   ├── inprep.bib                         # In preparation, submitted, under review
@@ -45,7 +45,7 @@ Content and code are kept apart. Routine updates only touch the files in `conten
 │   ├── publications/papers/               # Paper PDFs
 │   ├── publications/previews/             # Paper preview images
 │   ├── site/                              # Favicon and ORCID iD icon
-│   └── fonts/                             # Self-hosted Source Sans 3 and Source Serif 4
+│   └── fonts/                             # Self-hosted Latin and Chinese fallback fonts
 ├── script.js                              # Builds the pages and switches language
 ├── publications.js                        # Reads BibTeX; renders publication lists
 ├── styles.css                             # All styles
@@ -53,6 +53,7 @@ Content and code are kept apart. Routine updates only touch the files in `conten
 └── scripts/
     ├── sync_bibliography.py               # .bib files → bibliography-content.js
     ├── check_site.py                      # Health check (read-only)
+    ├── build_font_subsets.py              # Refresh bundled Chinese glyphs
     └── make_orcid_icon.py                 # Official ORCID iD SVG → one-color icon
 ```
 
@@ -75,13 +76,13 @@ Always preview through `http.server`; opening the HTML files directly does not l
 
 ## Updating content
 
-**Home page** (`contents/home-content.js`): hero title, the small line above it (`heroEyebrow`), section titles, and how many news items (`featuredNewsCount`) and selected publications (`featuredPublicationCount`) are shown.
+**Home page** (`contents/home-content.js`): hero title, the English and Chinese lab names, section titles, and how many news items (`featuredNewsCount`) and selected publications (`featuredPublicationCount`) are shown.
 
 **News** (`contents/news-content.js`): copy a complete item to the top of `items` (newest first). `source` may be a plain string or `{ zh, en }`. For a source in Chinese, add "(in Chinese)" to the English title so English readers know what to expect.
 
 ```js
 {
-  date: { zh: "2027 年 1 月 1 日", en: "1 Jan 2027" },
+  date: { zh: "2027年1月1日", en: "1 Jan 2027" },
   title: { zh: "中文标题", en: "English headline, as published" },
   source: "MIT News",
   url: "https://…",
@@ -157,7 +158,11 @@ To add a theme:
   ```
 
 - **Preview and research images:** about 1000 px wide is enough (2000 px for detailed research figures). Use JPG for still images and animated WebP instead of GIF for animations.
-- **Fonts** are served from `assets/fonts/` rather than Google Fonts, which is blocked in mainland China.
+- **Fonts:** Visitors use installed fonts first. Latin fallbacks (Source Sans 3 and Source Serif 4) and Chinese fallbacks (Noto Serif SC for reading and headings, Noto Sans SC for controls) are served from `assets/fonts/`; no external font service is required. The Chinese files contain only characters used on the site. After adding new Chinese characters, refresh both subsets for visitors without Chinese fonts. Install `fonttools[woff]` in a Python environment, download the variable TTFs from [Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc) and [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc), then run:
+
+  ```bash
+  python3 scripts/build_font_subsets.py '/path/to/NotoSerifSC[wght].ttf' '/path/to/NotoSansSC[wght].ttf'
+  ```
 
 ## Design: colors and styles
 
