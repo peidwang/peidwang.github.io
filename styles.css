@@ -1196,9 +1196,7 @@ html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
 
 .about-profile > img {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  filter: saturate(0.84);
+  height: auto;
 }
 
 .future-member {
@@ -1214,6 +1212,7 @@ html:not([lang="zh-CN"]) .lab-description[lang="zh-CN"] {
 .future-member img {
   width: var(--portrait-width);
   height: auto;
+  flex-shrink: 0;
 }
 
 .about-profile h2,

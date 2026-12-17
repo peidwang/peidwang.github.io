@@ -471,7 +471,7 @@
       ${pageHero(pageContent.title)}
       <section class="about-profile">
         <img
-          src="${pathFromRoot(profile.image)}"
+          src="${pathFromRoot(profile.image)}?v=20261217-portrait"
           decoding="async"
           ${localizedAlt(profile.name)}
         >
@@ -482,7 +482,7 @@
         </div>
       </section>
       <figure class="future-member">
-        <img src="${pathFromRoot(member.image)}" width="400" height="500" loading="lazy" ${localizedAlt(member.alt)}>
+        <img src="${pathFromRoot(member.image)}" width="500" height="500" loading="lazy" ${localizedAlt(member.alt)}>
         ${localized(member.caption, "figcaption")}
       </figure>
     `);
